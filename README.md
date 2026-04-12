@@ -47,11 +47,7 @@ It is not a prediction app. It is a **pricing-inefficiency scanner**.
 
 ![Arb Scanner Demo](docs/screenshots/screen-capture4-ezgif.com-gif-to-mp4-converter.gif)
 
-## Interface Preview
 
-### Dashboard
-
-![Dashboard Hero](docs/screenshots/Hero.png)
 
 ### History View
 
