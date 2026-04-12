@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#071018"/>
+  <rect x="30" y="30" width="900" height="480" rx="20" fill="#0a141e" stroke="#1b2a3a"/>
+  <text x="60" y="80" fill="#ffffff" font-family="Segoe UI, Arial" font-size="30" font-weight="800">Alert detail preview</text>
+  <text x="60" y="120" fill="#86a0b9" font-family="Segoe UI, Arial" font-size="18">Shows bookmaker legs, stake splits, expected profit, and AI analysis panel.</text>
+  <rect x="60" y="160" width="840" height="110" rx="16" fill="#0c1621" stroke="#1b2a3a"/>
+  <text x="90" y="205" fill="#ffffff" font-family="Segoe UI, Arial" font-size="26" font-weight="800">Oklahoma City Thunder Vs Phoenix Suns</text>
+  <text x="90" y="240" fill="#86a0b9" font-family="Segoe UI, Arial" font-size="18">basketball · h2h · $3.23 expected on $200</text>
+  <text x="740" y="220" fill="#f59e0b" font-family="Segoe UI, Arial" font-size="44" font-weight="900">+1.61%</text>
+  <rect x="60" y="300" width="400" height="160" rx="16" fill="#0b1520" stroke="#1b2a3a"/>
+  <text x="85" y="340" fill="#72879b" font-family="Segoe UI, Arial" font-size="16">LEG 1</text>
+  <text x="85" y="375" fill="#ffffff" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Oklahoma City Thunder</text>
+  <text x="85" y="405" fill="#86a0b9" font-family="Segoe UI, Arial" font-size="16">onexbet · odds 1.50 · stake $135.48</text>
+  <rect x="500" y="300" width="400" height="160" rx="16" fill="#0b1520" stroke="#1b2a3a"/>
+  <text x="525" y="340" fill="#72879b" font-family="Segoe UI, Arial" font-size="16">LEG 2</text>
+  <text x="525" y="375" fill="#ffffff" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Phoenix Suns</text>
+  <text x="525" y="405" fill="#86a0b9" font-family="Segoe UI, Arial" font-size="16">matchbook · odds 3.15 · stake $64.52</text>
+</svg>

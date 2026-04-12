@@ -1,0 +1,1026 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArbScanner V2</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { min-height: 100%; }
+    body {
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background: #071018;
+      color: #e5eef7;
+    }
+    button, input, select { font: inherit; }
+    .app { min-height: 100vh; }
+    .shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px;
+      border: 1px solid #1b2a3a;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #0c1723 0%, #09121b 100%);
+      margin-bottom: 20px;
+    }
+    .brand { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand em { color: #22c55e; font-style: normal; }
+    .subtle { color: #89a0b8; }
+    .status-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .live-badge, .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #101c29;
+      border: 1px solid #1e3348;
+      color: #b9c9da;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+    }
+    .stake-panel {
+      min-width: 320px;
+      border: 1px solid #1b2a3a;
+      border-radius: 16px;
+      padding: 18px;
+      background: #0a141e;
+    }
+    .stake-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #9eb2c6;
+    }
+    .stake-value { color: #22c55e; font-size: 24px; font-weight: 800; }
+    .stake-panel input[type="range"] { width: 100%; accent-color: #22c55e; }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid #1b2a3a;
+      background: #0d1823;
+      color: #a8bdd1;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab.active {
+      background: #102436;
+      color: #e5eef7;
+      border-color: #2f6ea0;
+    }
+    .panel {
+      border: 1px solid #1b2a3a;
+      border-radius: 18px;
+      background: #0a141e;
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 18px 20px;
+      border-bottom: 1px solid #162432;
+      background: #0d1823;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      flex: 1 1 520px;
+    }
+    .stat {
+      padding: 14px;
+      border: 1px solid #1b2a3a;
+      border-radius: 12px;
+      background: #0b1520;
+    }
+    .stat-label {
+      color: #72879b;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .stat-value { font-size: 22px; font-weight: 800; margin-top: 5px; }
+    .filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .select {
+      background: #0f1b28;
+      color: #e5eef7;
+      border: 1px solid #1f3244;
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .content { padding: 20px; }
+    .list { display: grid; gap: 14px; }
+    .card {
+      border: 1px solid #1b2a3a;
+      border-radius: 16px;
+      background: #0c1621;
+      overflow: hidden;
+    }
+    .card.tier-s { border-left: 5px solid #22c55e; }
+    .card.tier-a { border-left: 5px solid #f59e0b; }
+    .card.tier-b { border-left: 5px solid #3b82f6; }
+    .card.tier-c { border-left: 5px solid #64748b; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      cursor: pointer;
+    }
+    .card-left { display: flex; gap: 12px; min-width: 0; }
+    .tier-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tier-badge.s { background: #0f2b18; color: #22c55e; }
+    .tier-badge.a { background: #352507; color: #f59e0b; }
+    .tier-badge.b { background: #0c2346; color: #60a5fa; }
+    .tier-badge.c { background: #1d2733; color: #94a3b8; }
+    .event-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .event-sub {
+      color: #86a0b9;
+      font-size: 13px;
+      margin-top: 4px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .score-chip, .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .score-chip { background: #11273b; color: #87c7ff; }
+    .meta-chip { background: #121f2c; color: #a2b5c9; }
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .profit {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      text-align: right;
+    }
+    .profit.s { color: #22c55e; }
+    .profit.a { color: #f59e0b; }
+    .profit.b { color: #60a5fa; }
+    .profit.c { color: #94a3b8; }
+    .age { color: #89a0b8; font-size: 13px; font-weight: 700; }
+    .expand { color: #658099; font-size: 18px; }
+    .score-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 18px 16px;
+    }
+    .score-row .meta-chip.conf-hi { background: #0f2b18; color: #4ade80; }
+    .score-row .meta-chip.conf-mid { background: #352507; color: #fbbf24; }
+    .score-row .meta-chip.conf-lo { background: #331417; color: #f87171; }
+    .score-row .meta-chip.pers-hi { background: #0c2346; color: #60a5fa; }
+    .score-row .meta-chip.pers-mid { background: #261a3a; color: #c4b5fd; }
+    .score-row .meta-chip.pers-lo { background: #331417; color: #f87171; }
+    .details {
+      padding: 0 18px 18px;
+      border-top: 1px solid #162432;
+    }
+    .summary-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .summary-item {
+      border: 1px solid #1b2a3a;
+      border-radius: 12px;
+      padding: 14px;
+      background: #0a141e;
+    }
+    .summary-item .label { color: #73859a; font-size: 12px; }
+    .summary-item .value { font-size: 21px; font-weight: 800; margin-top: 6px; }
+    .legs { display: grid; gap: 10px; margin-bottom: 16px; }
+    .leg {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid #1b2a3a;
+      border-radius: 12px;
+      padding: 12px;
+      background: #0b1520;
+    }
+    .leg-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #133826;
+      color: #22c55e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .leg-title { font-weight: 700; }
+    .leg-sub { color: #7d95aa; font-size: 12px; margin-top: 3px; }
+    .leg-odds { color: #22c55e; font-size: 20px; font-weight: 800; }
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: 1px solid #2a4259;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #102032;
+      color: #e5eef7;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn:hover { background: #14283d; }
+    .btn.secondary { background: #0f1822; }
+    .btn.purple { border-color: #4c3c72; background: #1b1530; color: #d0c4ff; }
+    .ai-panel {
+      border: 1px solid #22314a;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0a121a;
+    }
+    .ai-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid #162432;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #111a2a;
+    }
+    .ai-title { color: #d4c0ff; font-weight: 800; }
+    .verdict {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid #34465f;
+      color: #cad5e3;
+      background: #111c28;
+    }
+    .verdict.STRONG_BUY { color: #4ade80; border-color: #1f5f38; background: #0f2b18; }
+    .verdict.BUY { color: #60a5fa; border-color: #1f4f8c; background: #0c2346; }
+    .verdict.CAUTION { color: #fbbf24; border-color: #7b4d09; background: #352507; }
+    .verdict.SKIP { color: #f87171; border-color: #6c2227; background: #331417; }
+    .ai-body {
+      padding: 16px;
+      color: #b8c7d6;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+    .table-wrap { overflow: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #162432;
+      font-size: 13px;
+    }
+    th {
+      color: #73859a;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-size: 11px;
+      background: #0d1823;
+    }
+    .guide-grid { display: grid; gap: 14px; }
+    .guide-card {
+      border: 1px solid #1b2a3a;
+      border-radius: 16px;
+      padding: 18px;
+      background: #0c1621;
+    }
+    .guide-card h3 { margin-bottom: 10px; }
+    .guide-card p { color: #a3b7ca; line-height: 1.7; white-space: pre-line; }
+    .empty, .loading {
+      padding: 60px 20px;
+      text-align: center;
+      color: #8197aa;
+    }
+    .muted { color: #7890a5; }
+    .positive { color: #22c55e; }
+    .negative { color: #f87171; }
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; }
+      .stake-panel { min-width: 0; }
+      .card-head { flex-direction: column; }
+      .card-right { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useEffect, useMemo, useState } = React;
+
+    const POLL_MS = 5000;
+    const PNL_STORAGE_KEY = 'arbscanner_public_pnl_v1';
+    const GUIDE_SECTIONS = [
+      {
+        title: 'What this public board shows',
+        body: 'Live and historical arbitrage alerts are available without account setup. Use the stake slider to estimate expected profit, inspect the legs, and run the public AI analysis panel when you want a second opinion.'
+      },
+      {
+        title: 'How the tier system works',
+        body: 'S tier is the strongest combination of edge and confidence. A tier is still actionable. B tier usually deserves a double check. C tier is marginal and should be treated carefully. The UI keeps the same tier color language so quick scanning still works.'
+      },
+      {
+        title: 'Using the local P&L tracker',
+        body: 'The P&L tab is browser-only. Nothing is tied to an account. Add an alert to local tracking, record its outcome later, and the summary updates from localStorage on this device.'
+      }
+    ];
+
+    function ageSeconds(timestamp) {
+      return Math.max(0, Math.floor((Date.now() - Number(timestamp || 0)) / 1000));
+    }
+
+    function formatAge(timestamp) {
+      const seconds = ageSeconds(timestamp);
+      if (seconds < 10) return 'LIVE';
+      if (seconds < 60) return seconds + 's ago';
+      if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
+      return Math.floor(seconds / 3600) + 'h ago';
+    }
+
+    function formatEvent(eventId) {
+      return String(eventId || 'Unknown Event')
+        .replace(/^[A-Z]+_/, '')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\b\w/g, function(match) { return match.toUpperCase(); });
+    }
+
+    function getTier(alert) {
+      const profitPct = (Number(alert?.arbitrage_percentage || 1) - 1) * 100;
+      const confidence = Number(alert?.confidence_score || 0);
+      if (profitPct >= 2 && confidence >= 0.7) return 's';
+      if (profitPct >= 1 && confidence >= 0.6) return 'a';
+      if (profitPct >= 0.5 && confidence >= 0.4) return 'b';
+      return 'c';
+    }
+
+    function confidenceClass(value) {
+      if (value >= 0.7) return 'conf-hi';
+      if (value >= 0.4) return 'conf-mid';
+      return 'conf-lo';
+    }
+
+    function persistenceClass(value) {
+      if (value >= 0.6) return 'pers-hi';
+      if (value >= 0.35) return 'pers-mid';
+      return 'pers-lo';
+    }
+
+    function loadPnlEntries() {
+      try {
+        const raw = localStorage.getItem(PNL_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function savePnlEntries(entries) {
+      localStorage.setItem(PNL_STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function formatLiveScore(score) {
+      if (!score) return null;
+      if (typeof score === 'string') return score;
+      if (typeof score === 'number') return String(score);
+      if (Array.isArray(score)) return score.map(formatLiveScore).filter(Boolean).join(' | ');
+      const home = score.home_team || score.home || score.team1 || score.local;
+      const away = score.away_team || score.away || score.team2 || score.visitor;
+      const homeScore = score.home_score ?? score.home_points ?? score.score1 ?? score.local_score;
+      const awayScore = score.away_score ?? score.away_points ?? score.score2 ?? score.visitor_score;
+      const period = score.period || score.clock || score.status || score.state;
+      if ((home || away) && (homeScore !== undefined || awayScore !== undefined)) {
+        return [home, homeScore, '-', awayScore, away].filter(function(part) {
+          return part !== undefined && part !== null && part !== '';
+        }).join(' ') + (period ? ' (' + period + ')' : '');
+      }
+      if (score.display) return String(score.display);
+      try {
+        return JSON.stringify(score);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function parseAnalysisText(result) {
+      if (!result) return 'No analysis available.';
+      if (typeof result.analysis === 'string') return result.analysis;
+      if (typeof result.text === 'string') return result.text;
+      if (typeof result.response === 'string') return result.response;
+      try {
+        return JSON.stringify(result, null, 2);
+      } catch (error) {
+        return 'Analysis received.';
+      }
+    }
+
+    function usePublicAlerts(limit, offset, sport, minConfidence, refreshToken) {
+      const [data, setData] = useState({ alerts: [], loading: true, error: '' });
+
+      useEffect(function() {
+        let cancelled = false;
+
+        async function fetchAlerts() {
+          try {
+            const params = new URLSearchParams();
+            params.set('limit', String(limit));
+            if (offset) params.set('offset', String(offset));
+            if (sport !== 'all') params.set('sport', sport);
+            if (minConfidence > 0) params.set('min_confidence', String(minConfidence / 100));
+            const response = await fetch('/api/alerts/all?' + params.toString());
+            const payload = await response.json();
+            if (!response.ok) {
+              throw new Error(payload.detail || 'Failed to load alerts');
+            }
+            if (!cancelled) {
+              setData({ alerts: Array.isArray(payload.alerts) ? payload.alerts : [], loading: false, error: '' });
+            }
+          } catch (error) {
+            if (!cancelled) {
+              setData({ alerts: [], loading: false, error: error.message || 'Failed to load alerts' });
+            }
+          }
+        }
+
+        setData(function(current) {
+          return { alerts: current.alerts, loading: current.alerts.length === 0, error: '' };
+        });
+        fetchAlerts();
+        return function() { cancelled = true; };
+      }, [limit, offset, sport, minConfidence, refreshToken]);
+
+      return data;
+    }
+
+    function AIPanel(props) {
+      const alert = props.alert;
+      const stake = props.stake;
+      const [state, setState] = useState({ loading: false, error: '', result: null });
+
+      async function runAnalysis() {
+        setState({ loading: true, error: '', result: null });
+        try {
+          const response = await fetch('/api/analyze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alert: alert, stake: stake })
+          });
+          const payload = await response.json();
+          if (!response.ok) {
+            throw new Error(payload.detail || 'Analysis failed');
+          }
+          setState({ loading: false, error: '', result: payload });
+        } catch (error) {
+          setState({ loading: false, error: error.message || 'Analysis failed', result: null });
+        }
+      }
+
+      const verdictValue = String(state.result?.verdict || 'PUBLIC').replace(/\s+/g, '_').toUpperCase();
+
+      return (
+        <div className="ai-panel">
+          <div className="ai-head">
+            <div className="ai-title">Public AI Analysis</div>
+            {state.result ? <div className={'verdict ' + verdictValue}>{state.result.verdict || 'PUBLIC'}</div> : null}
+          </div>
+          <div className="ai-body">
+            {!state.loading && !state.result && !state.error ? (
+              <div>
+                <p>Run a public analysis using the current alert and stake. No account or auth headers are used.</p>
+                <div style={{ marginTop: 12 }}>
+                  <button className="btn purple" onClick={runAnalysis}>Run AI analysis</button>
+                </div>
+              </div>
+            ) : null}
+            {state.loading ? <div className="loading">Analyzing current alert...</div> : null}
+            {state.error ? (
+              <div>
+                <div className="negative" style={{ marginBottom: 12 }}>{state.error}</div>
+                <button className="btn purple" onClick={runAnalysis}>Retry analysis</button>
+              </div>
+            ) : null}
+            {state.result ? (
+              <div>
+                <div className="muted" style={{ marginBottom: 12 }}>
+                  Provider: {state.result.provider || 'Unknown'}
+                </div>
+                <div>{parseAnalysisText(state.result)}</div>
+                <div style={{ marginTop: 12 }}>
+                  <button className="btn purple" onClick={runAnalysis}>Run again</button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    function AlertCard(props) {
+      const alert = props.alert;
+      const stake = props.stake;
+      const onAddToPnl = props.onAddToPnl;
+      const [open, setOpen] = useState(false);
+      const tier = getTier(alert);
+      const liveScore = formatLiveScore(alert.live_score);
+      const profitPct = ((Number(alert.arbitrage_percentage || 1) - 1) * 100).toFixed(2);
+      const expectedProfit = stake * (Number(alert.arbitrage_percentage || 1) - 1);
+      const bets = Array.isArray(alert.constituent_bets) ? alert.constituent_bets : [];
+
+      return (
+        <div className={'card tier-' + tier}>
+          <div className="card-head" onClick={function() { setOpen(!open); }}>
+            <div className="card-left">
+              <div className={'tier-badge ' + tier}>{tier.toUpperCase()}</div>
+              <div style={{ minWidth: 0 }}>
+                <div className="event-title">{formatEvent(alert.event_id)}</div>
+                <div className="event-sub">
+                  <span>{alert.sport || 'Unknown sport'}</span>
+                  <span>{alert.market_type || 'Market'}</span>
+                  <span>${expectedProfit.toFixed(2)} expected on ${stake}</span>
+                  {liveScore ? <span className="score-chip">{liveScore}</span> : null}
+                </div>
+              </div>
+            </div>
+            <div className="card-right">
+              <div>
+                <div className={'profit ' + tier}>+{profitPct}%</div>
+                <div className="age">{formatAge(alert.timestamp)}</div>
+              </div>
+              <div className="expand">{open ? '▲' : '▼'}</div>
+            </div>
+          </div>
+
+          <div className="score-row">
+            <span className={'meta-chip ' + confidenceClass(Number(alert.confidence_score || 0))}>
+              Confidence {(Number(alert.confidence_score || 0) * 100).toFixed(0)}%
+            </span>
+            <span className={'meta-chip ' + persistenceClass(Number(alert.persistence_prediction || 0))}>
+              Persistence {(Number(alert.persistence_prediction || 0) * 100).toFixed(0)}%
+            </span>
+            <span className="meta-chip">Alert {alert.alert_id || 'n/a'}</span>
+            {liveScore ? <span className="meta-chip">Live score available</span> : null}
+          </div>
+
+          {open ? (
+            <div className="details">
+              <div className="summary-box">
+                <div className="summary-item">
+                  <div className="label">Expected Profit</div>
+                  <div className="value positive">${expectedProfit.toFixed(2)}</div>
+                </div>
+                <div className="summary-item">
+                  <div className="label">Arb Percentage</div>
+                  <div className="value">+{profitPct}%</div>
+                </div>
+                <div className="summary-item">
+                  <div className="label">Stake Basis</div>
+                  <div className="value">${stake.toFixed(0)}</div>
+                </div>
+              </div>
+
+              <div className="legs">
+                {bets.length > 0 ? bets.map(function(bet, index) {
+                  const outcome = bet.outcome_name || bet.outcome || 'Outcome';
+                  const book = bet.bookmaker_id || bet.bookmaker || 'Bookmaker';
+                  const oddsValue = Number(bet.odds_decimal || bet.odds || 0);
+                  const stakeProportion = Number(bet.stake_proportion || 0);
+                  const legStake = stake * stakeProportion;
+                  return (
+                    <div className="leg" key={index}>
+                      <div className="leg-index">{index + 1}</div>
+                      <div>
+                        <div className="leg-title">{outcome}</div>
+                        <div className="leg-sub">{book}</div>
+                        <div className="leg-sub">Stake ${legStake.toFixed(2)} ({(stakeProportion * 100).toFixed(1)}%)</div>
+                      </div>
+                      <div className="leg-odds">{oddsValue ? oddsValue.toFixed(2) : '-'}</div>
+                    </div>
+                  );
+                }) : <div className="muted">No constituent bets available for this alert.</div>}
+              </div>
+
+              <div className="button-row">
+                <button className="btn" onClick={function(e) { e.stopPropagation(); onAddToPnl(alert); }}>Add to local P&amp;L</button>
+              </div>
+
+              <AIPanel alert={alert} stake={stake} />
+            </div>
+          ) : null}
+        </div>
+      );
+    }
+
+    function LiveTab(props) {
+      const sport = props.sport;
+      const minConfidence = props.minConfidence;
+      const stake = props.stake;
+      const onAddToPnl = props.onAddToPnl;
+      const [stats, setStats] = useState(null);
+      const [refreshToken, setRefreshToken] = useState(0);
+      const alertsState = usePublicAlerts(100, 0, sport, minConfidence, refreshToken);
+
+      useEffect(function() {
+        let cancelled = false;
+
+        async function fetchStats() {
+          try {
+            const response = await fetch('/api/stats');
+            const payload = await response.json();
+            if (!response.ok) throw new Error(payload.detail || 'Failed to load stats');
+            if (!cancelled) setStats(payload);
+          } catch (error) {
+            if (!cancelled) setStats(null);
+          }
+        }
+
+        fetchStats();
+        const intervalId = setInterval(function() {
+          setRefreshToken(function(value) { return value + 1; });
+          fetchStats();
+        }, POLL_MS);
+        return function() {
+          cancelled = true;
+          clearInterval(intervalId);
+        };
+      }, [sport, minConfidence]);
+
+      const freshAlerts = alertsState.alerts.filter(function(alert) {
+        return ageSeconds(alert.timestamp) < 120;
+      });
+
+      return (
+        <div className="panel">
+          <div className="toolbar">
+            <div className="stats">
+              <div className="stat"><div className="stat-label">Fresh Alerts</div><div className="stat-value">{freshAlerts.length}</div></div>
+              <div className="stat"><div className="stat-label">Total Detected</div><div className="stat-value">{stats?.total_alerts ?? '-'}</div></div>
+              <div className="stat"><div className="stat-label">Avg ROI</div><div className="stat-value">{stats?.avg_roi ?? '-'}</div></div>
+              <div className="stat"><div className="stat-label">Live Score Fields</div><div className="stat-value">{alertsState.alerts.filter(function(alert) { return !!alert.live_score; }).length}</div></div>
+            </div>
+            <div className="filters">
+              <button className="btn secondary" onClick={function() { setRefreshToken(function(value) { return value + 1; }); }}>Refresh</button>
+            </div>
+          </div>
+          <div className="content">
+            {alertsState.loading && alertsState.alerts.length === 0 ? <div className="loading">Loading live alerts...</div> : null}
+            {!alertsState.loading && alertsState.error ? <div className="empty">{alertsState.error}</div> : null}
+            {!alertsState.loading && !alertsState.error && alertsState.alerts.length === 0 ? <div className="empty">No public alerts available right now.</div> : null}
+            {!alertsState.loading && !alertsState.error && alertsState.alerts.length > 0 ? (
+              <div className="list">
+                {alertsState.alerts.map(function(alert) {
+                  return <AlertCard key={alert.alert_id || Math.random()} alert={alert} stake={stake} onAddToPnl={onAddToPnl} />;
+                })}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    function HistoryTab(props) {
+      const sport = props.sport;
+      const stake = props.stake;
+      const onAddToPnl = props.onAddToPnl;
+      const [page, setPage] = useState(0);
+      const pageSize = 25;
+      const alertsState = usePublicAlerts(pageSize, page * pageSize, sport, 0, page);
+
+      useEffect(function() {
+        setPage(0);
+      }, [sport]);
+
+      return (
+        <div className="panel">
+          <div className="toolbar">
+            <div className="subtle">Permanent public history from <code>/api/alerts/all</code></div>
+            <div className="filters">
+              <button className="btn secondary" disabled={page === 0} onClick={function() { setPage(Math.max(0, page - 1)); }}>Prev</button>
+              <span className="pill">Page {page + 1}</span>
+              <button className="btn secondary" disabled={alertsState.alerts.length < pageSize} onClick={function() { setPage(page + 1); }}>Next</button>
+            </div>
+          </div>
+          <div className="content">
+            {alertsState.loading ? <div className="loading">Loading history...</div> : null}
+            {!alertsState.loading && alertsState.error ? <div className="empty">{alertsState.error}</div> : null}
+            {!alertsState.loading && !alertsState.error && alertsState.alerts.length === 0 ? <div className="empty">No history found.</div> : null}
+            {!alertsState.loading && !alertsState.error && alertsState.alerts.length > 0 ? (
+              <div className="list">
+                {alertsState.alerts.map(function(alert) {
+                  return <AlertCard key={(alert.alert_id || 'history') + '-' + page} alert={alert} stake={stake} onAddToPnl={onAddToPnl} />;
+                })}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    function PnLTab(props) {
+      const entries = props.entries;
+      const onUpdate = props.onUpdate;
+      const onRemove = props.onRemove;
+
+      const summary = useMemo(function() {
+        const totalStaked = entries.reduce(function(sum, entry) { return sum + Number(entry.stake || 0); }, 0);
+        const settled = entries.filter(function(entry) { return entry.outcome !== 'pending'; });
+        const totalProfit = entries.reduce(function(sum, entry) {
+          if (entry.outcome === 'win') return sum + Number(entry.expectedProfit || 0);
+          if (entry.outcome === 'loss') return sum - Number(entry.stake || 0);
+          if (entry.outcome === 'void') return sum;
+          if (entry.outcome === 'manual') return sum + Number(entry.actualProfit || 0);
+          return sum;
+        }, 0);
+        const wins = entries.filter(function(entry) { return entry.outcome === 'win'; }).length;
+        const roi = totalStaked > 0 ? (totalProfit / totalStaked) * 100 : 0;
+        const winRate = settled.length > 0 ? (wins / settled.length) * 100 : 0;
+        return { totalStaked: totalStaked, totalProfit: totalProfit, roi: roi, winRate: winRate };
+      }, [entries]);
+
+      return (
+        <div className="panel">
+          <div className="toolbar">
+            <div className="stats">
+              <div className="stat"><div className="stat-label">Tracked Bets</div><div className="stat-value">{entries.length}</div></div>
+              <div className="stat"><div className="stat-label">Total Staked</div><div className="stat-value">${summary.totalStaked.toFixed(2)}</div></div>
+              <div className="stat"><div className="stat-label">Net P&amp;L</div><div className={'stat-value ' + (summary.totalProfit >= 0 ? 'positive' : 'negative')}>${summary.totalProfit.toFixed(2)}</div></div>
+              <div className="stat"><div className="stat-label">ROI</div><div className={'stat-value ' + (summary.roi >= 0 ? 'positive' : 'negative')}>{summary.roi.toFixed(2)}%</div></div>
+            </div>
+          </div>
+          <div className="content">
+            <div className="subtle" style={{ marginBottom: 14 }}>Stored locally in browser localStorage. No auth, no account, no sync.</div>
+            {entries.length === 0 ? <div className="empty">Add a live or history alert to start local tracking.</div> : null}
+            {entries.length > 0 ? (
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Tier</th>
+                      <th>Stake</th>
+                      <th>Expected</th>
+                      <th>Outcome</th>
+                      <th>Manual P&amp;L</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {entries.map(function(entry) {
+                      return (
+                        <tr key={entry.id}>
+                          <td>
+                            <div style={{ fontWeight: 700 }}>{entry.eventName}</div>
+                            <div className="muted">{entry.sport || 'Unknown sport'}</div>
+                          </td>
+                          <td>{String(entry.tier || 'c').toUpperCase()}</td>
+                          <td>${Number(entry.stake || 0).toFixed(2)}</td>
+                          <td className="positive">${Number(entry.expectedProfit || 0).toFixed(2)}</td>
+                          <td>
+                            <select className="select" value={entry.outcome} onChange={function(event) { onUpdate(entry.id, { outcome: event.target.value }); }}>
+                              <option value="pending">Pending</option>
+                              <option value="win">Win</option>
+                              <option value="loss">Loss</option>
+                              <option value="void">Void</option>
+                              <option value="manual">Manual</option>
+                            </select>
+                          </td>
+                          <td>
+                            <input
+                              className="select"
+                              type="number"
+                              step="0.01"
+                              value={entry.actualProfit}
+                              disabled={entry.outcome !== 'manual'}
+                              onChange={function(event) { onUpdate(entry.id, { actualProfit: event.target.value }); }}
+                            />
+                          </td>
+                          <td><button className="btn secondary" onClick={function() { onRemove(entry.id); }}>Remove</button></td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    function GuideTab() {
+      return (
+        <div className="panel">
+          <div className="content">
+            <div className="guide-grid">
+              {GUIDE_SECTIONS.map(function(section) {
+                return (
+                  <div className="guide-card" key={section.title}>
+                    <h3>{section.title}</h3>
+                    <p>{section.body}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [tab, setTab] = useState('live');
+      const [stake, setStake] = useState(250);
+      const [sport, setSport] = useState('all');
+      const [minConfidence, setMinConfidence] = useState(0);
+      const [pnlEntries, setPnlEntries] = useState(loadPnlEntries);
+
+      function addToPnl(alert) {
+        const entry = {
+          id: String(Date.now()) + '-' + Math.random().toString(16).slice(2),
+          alertId: alert.alert_id || null,
+          eventName: formatEvent(alert.event_id),
+          sport: alert.sport || '',
+          tier: getTier(alert),
+          stake: stake,
+          expectedProfit: stake * (Number(alert.arbitrage_percentage || 1) - 1),
+          arbPct: ((Number(alert.arbitrage_percentage || 1) - 1) * 100),
+          outcome: 'pending',
+          actualProfit: '',
+          createdAt: Date.now()
+        };
+        const nextEntries = [entry].concat(pnlEntries);
+        setPnlEntries(nextEntries);
+        savePnlEntries(nextEntries);
+        setTab('pnl');
+      }
+
+      function updatePnlEntry(id, patch) {
+        const nextEntries = pnlEntries.map(function(entry) {
+          return entry.id === id ? Object.assign({}, entry, patch) : entry;
+        });
+        setPnlEntries(nextEntries);
+        savePnlEntries(nextEntries);
+      }
+
+      function removePnlEntry(id) {
+        const nextEntries = pnlEntries.filter(function(entry) { return entry.id !== id; });
+        setPnlEntries(nextEntries);
+        savePnlEntries(nextEntries);
+      }
+
+      return (
+        <div className="app">
+          <div className="shell">
+            <div className="hero">
+              <div>
+                <div className="brand">Arb<em>Scanner</em> V2</div>
+                <div className="subtle" style={{ marginTop: 8 }}>
+                  Live arbitrage scanner with AI analysis, stake split guidance, and personal P&amp;L tracking.
+                </div>
+                <div className="status-row">
+                  <div className="live-badge"><span className="dot"></span><span>Live market feed</span></div>
+                  <div className="pill">AI analysis</div>
+                  <div className="pill">Stake split guidance</div>
+                  <div className="pill">Local P&amp;L tracker</div>
+                </div>
+              </div>
+              <div className="stake-panel">
+                <div className="stake-head">
+                  <span>Stake sizing</span>
+                  <span className="stake-value">${stake}</span>
+                </div>
+                <input type="range" min="50" max="1000" step="25" value={stake} onChange={function(event) { setStake(Number(event.target.value)); }} />
+                <div className="subtle" style={{ marginTop: 10, fontSize: 13 }}>
+                  Public estimate basis for expected profit and AI analysis.
+                </div>
+              </div>
+            </div>
+
+            <div className="tabs">
+              {[
+                ['live', 'Live'],
+                ['history', 'History'],
+                ['pnl', 'P&L'],
+                ['guide', 'Guide']
+              ].map(function(item) {
+                return (
+                  <button key={item[0]} className={'tab ' + (tab === item[0] ? 'active' : '')} onClick={function() { setTab(item[0]); }}>
+                    {item[1]}
+                  </button>
+                );
+              })}
+            </div>
+
+            {tab === 'live' || tab === 'history' ? (
+              <div className="toolbar" style={{ marginBottom: 18, borderRadius: 18, border: '1px solid #1b2a3a' }}>
+                <div className="filters">
+                  <span className="subtle">Sport</span>
+                  <select className="select" value={sport} onChange={function(event) { setSport(event.target.value); }}>
+                    <option value="all">All sports</option>
+                    <option value="tennis">Tennis</option>
+                    <option value="soccer">Soccer</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="americanfootball">American Football</option>
+                    <option value="cricket">Cricket</option>
+                  </select>
+                </div>
+                {tab === 'live' ? (
+                  <div className="filters">
+                    <span className="subtle">Min confidence</span>
+                    <select className="select" value={minConfidence} onChange={function(event) { setMinConfidence(Number(event.target.value)); }}>
+                      <option value="0">Any</option>
+                      <option value="40">40%+</option>
+                      <option value="60">60%+</option>
+                      <option value="70">70%+</option>
+                    </select>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
+            {tab === 'live' ? <LiveTab sport={sport} minConfidence={minConfidence} stake={stake} onAddToPnl={addToPnl} /> : null}
+            {tab === 'history' ? <HistoryTab sport={sport} stake={stake} onAddToPnl={addToPnl} /> : null}
+            {tab === 'pnl' ? <PnLTab entries={pnlEntries} onUpdate={updatePnlEntry} onRemove={removePnlEntry} /> : null}
+            {tab === 'guide' ? <GuideTab /> : null}
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
+
+
+
+

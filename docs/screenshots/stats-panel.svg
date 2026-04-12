@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#071018"/>
+  <text x="40" y="60" fill="#ffffff" font-family="Segoe UI, Arial" font-size="30" font-weight="800">Stats panel preview</text>
+  <rect x="40" y="100" width="200" height="120" rx="16" fill="#0b1520" stroke="#1b2a3a"/><text x="60" y="145" fill="#72879b" font-family="Segoe UI, Arial" font-size="16">Fresh Alerts</text><text x="60" y="195" fill="#ffffff" font-family="Segoe UI, Arial" font-size="42" font-weight="800">18</text>
+  <rect x="260" y="100" width="200" height="120" rx="16" fill="#0b1520" stroke="#1b2a3a"/><text x="280" y="145" fill="#72879b" font-family="Segoe UI, Arial" font-size="16">Total Detected</text><text x="280" y="195" fill="#ffffff" font-family="Segoe UI, Arial" font-size="42" font-weight="800">10797</text>
+  <rect x="480" y="100" width="200" height="120" rx="16" fill="#0b1520" stroke="#1b2a3a"/><text x="500" y="145" fill="#72879b" font-family="Segoe UI, Arial" font-size="16">Avg ROI</text><text x="500" y="195" fill="#f59e0b" font-family="Segoe UI, Arial" font-size="42" font-weight="800">2.38%</text>
+  <rect x="700" y="100" width="200" height="120" rx="16" fill="#0b1520" stroke="#1b2a3a"/><text x="720" y="145" fill="#72879b" font-family="Segoe UI, Arial" font-size="16">Live Score Fields</text><text x="720" y="195" fill="#ffffff" font-family="Segoe UI, Arial" font-size="42" font-weight="800">0</text>
+</svg>

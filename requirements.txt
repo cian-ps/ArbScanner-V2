@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+httpx
+python-dotenv
+sqlalchemy
+aiosqlite
+pydantic
+anthropic
+openai
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+resend

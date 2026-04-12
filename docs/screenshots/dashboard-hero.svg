@@ -1,0 +1,42 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#071018"/>
+  <rect x="40" y="40" width="1200" height="120" rx="24" fill="#0c1723" stroke="#1b2a3a"/>
+  <text x="70" y="95" fill="#ffffff" font-family="Segoe UI, Arial" font-size="44" font-weight="800">Arb<tspan fill="#22c55e">Scanner</tspan> V2</text>
+  <text x="70" y="135" fill="#9eb2c6" font-family="Segoe UI, Arial" font-size="22">Live arbitrage scanner with AI analysis, stake split guidance, and personal P&amp;L tracking.</text>
+  <g transform="translate(70,170)">
+    <rect width="210" height="50" rx="25" fill="#101c29" stroke="#1e3348"/>
+    <circle cx="25" cy="25" r="8" fill="#22c55e"/>
+    <text x="45" y="31" fill="#e5eef7" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Live market feed</text>
+  </g>
+  <g transform="translate(300,170)">
+    <rect width="150" height="50" rx="25" fill="#101c29" stroke="#1e3348"/>
+    <text x="25" y="31" fill="#e5eef7" font-family="Segoe UI, Arial" font-size="18" font-weight="700">AI analysis</text>
+  </g>
+  <g transform="translate(470,170)">
+    <rect width="220" height="50" rx="25" fill="#101c29" stroke="#1e3348"/>
+    <text x="25" y="31" fill="#e5eef7" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Stake split guidance</text>
+  </g>
+  <g transform="translate(710,170)">
+    <rect width="200" height="50" rx="25" fill="#101c29" stroke="#1e3348"/>
+    <text x="25" y="31" fill="#e5eef7" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Local P&amp;L tracker</text>
+  </g>
+  <rect x="40" y="250" width="1200" height="390" rx="24" fill="#0a141e" stroke="#1b2a3a"/>
+  <rect x="70" y="290" width="260" height="110" rx="16" fill="#0b1520" stroke="#1b2a3a"/>
+  <text x="90" y="330" fill="#72879b" font-family="Segoe UI, Arial" font-size="18">FRESH ALERTS</text>
+  <text x="90" y="375" fill="#ffffff" font-family="Segoe UI, Arial" font-size="42" font-weight="800">18</text>
+  <rect x="350" y="290" width="260" height="110" rx="16" fill="#0b1520" stroke="#1b2a3a"/>
+  <text x="370" y="330" fill="#72879b" font-family="Segoe UI, Arial" font-size="18">TOTAL DETECTED</text>
+  <text x="370" y="375" fill="#ffffff" font-family="Segoe UI, Arial" font-size="42" font-weight="800">10797</text>
+  <rect x="630" y="290" width="260" height="110" rx="16" fill="#0b1520" stroke="#1b2a3a"/>
+  <text x="650" y="330" fill="#72879b" font-family="Segoe UI, Arial" font-size="18">AVG ROI</text>
+  <text x="650" y="375" fill="#f59e0b" font-family="Segoe UI, Arial" font-size="42" font-weight="800">2.38%</text>
+  <rect x="910" y="290" width="300" height="110" rx="16" fill="#0b1520" stroke="#1b2a3a"/>
+  <text x="930" y="330" fill="#72879b" font-family="Segoe UI, Arial" font-size="18">LIVE SCORE FIELDS</text>
+  <text x="930" y="375" fill="#ffffff" font-family="Segoe UI, Arial" font-size="42" font-weight="800">0</text>
+  <rect x="70" y="440" width="1140" height="160" rx="18" fill="#0c1621" stroke="#1b2a3a"/>
+  <rect x="70" y="440" width="8" height="160" fill="#f59e0b"/>
+  <text x="100" y="500" fill="#ffffff" font-family="Segoe UI, Arial" font-size="30" font-weight="800">Atlético Tucuman Vs CA Tigre BA</text>
+  <text x="100" y="535" fill="#86a0b9" font-family="Segoe UI, Arial" font-size="20">soccer · h2h · $2.21 expected on $250</text>
+  <text x="1040" y="510" fill="#f59e0b" font-family="Segoe UI, Arial" font-size="48" font-weight="900">+0.88%</text>
+  <text x="1050" y="548" fill="#89a0b8" font-family="Segoe UI, Arial" font-size="20">25s ago</text>
+</svg>
