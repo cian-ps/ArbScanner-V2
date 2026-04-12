@@ -2,9 +2,9 @@
 
 # ⚡ Arb Scanner V2
 
-### Real-Time Sports Arbitrage Detection Engine
+### Open-Source Live Sports Arbitrage Scanner
 
-**Find and evaluate live sports arbitrage opportunities across bookmakers in real time.**
+**Track live odds, detect arbitrage opportunities, calculate stake splits, and review them with AI in one clean dashboard.**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
@@ -183,4 +183,5 @@ If this project helped you, give it a ⭐ and consider contributing.
 [Report Bug](https://github.com/Discovery099/ArbScanner-V2/issues) · [Request Feature](https://github.com/Discovery099/ArbScanner-V2/issues) · [Contribute](CONTRIBUTING.md)
 
 </div>
+
 
