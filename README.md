@@ -45,7 +45,7 @@ It is not a prediction app. It is a **pricing-inefficiency scanner**.
 
 ## Demo
 
-![Arb Scanner Demo](docs/screenshots/screen-capture4-ezgif.com-gif-to-mp4-converter.gif)
+![Arb Scanner Demo](docs/screenshots/demo.gif)
 
 
 
@@ -179,6 +179,7 @@ If this project helped you, give it a ⭐ and consider contributing.
 [Report Bug](https://github.com/Discovery099/ArbScanner-V2/issues) · [Request Feature](https://github.com/Discovery099/ArbScanner-V2/issues) · [Contribute](CONTRIBUTING.md)
 
 </div>
+
 
 
 
