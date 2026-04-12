@@ -15,7 +15,7 @@
 
 ---
 
-![Arb Scanner V2 Dashboard](docs/screenshots/ScreenShot%20Tool%20-20260412152027.png)
+![Arb Scanner V2 Dashboard](docs/screenshots/Hero.png)
 
 </div>
 
@@ -51,7 +51,7 @@ It is not a prediction app. It is a **pricing-inefficiency scanner**.
 
 ### Dashboard
 
-![Dashboard Hero](docs/screenshots/ScreenShot%20Tool%20-20260412152027.png)
+![Dashboard Hero](docs/screenshots/Hero.png)
 
 ### History View
 
@@ -183,3 +183,4 @@ If this project helped you, give it a ⭐ and consider contributing.
 [Report Bug](https://github.com/Discovery099/ArbScanner-V2/issues) · [Request Feature](https://github.com/Discovery099/ArbScanner-V2/issues) · [Contribute](CONTRIBUTING.md)
 
 </div>
+
