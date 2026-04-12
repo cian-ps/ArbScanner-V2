@@ -1,55 +1,68 @@
 ﻿<div align="center">
 
-# ⚡ Arb Scanner
+# ⚡ Arb Scanner V2
 
 ### Real-Time Sports Arbitrage Detection Engine
 
-**Find guaranteed-profit opportunities across bookmakers in real time.**
+**Find and evaluate live sports arbitrage opportunities across bookmakers in real time.**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Discovery099/ArbScanner-V2?style=for-the-badge&color=gold)](https://github.com/Discovery099/ArbScanner-V2)
 
-[**Live Demo**](#demo) · [**Quick Start**](#quick-start) · [**How It Works**](#how-it-works) · [**API Docs**](#api) · [**Contributing**](#contributing)
+[**Quick Start**](#quick-start) · [**Features**](#features) · [**How It Works**](#how-it-works) · [**API**](#api) · [**Contributing**](#contributing)
 
 ---
 
-![Dashboard Screenshot](docs/screenshots/ScreenShot%20Tool%20-20260412152027.png)
+![Arb Scanner V2 Dashboard](docs/screenshots/ScreenShot%20Tool%20-20260412152027.png)
 
 </div>
 
-## What Is This?
+## What Is Arb Scanner V2?
 
-Arb Scanner monitors live sports odds across multiple bookmakers in real time and detects arbitrage opportunities where all outcomes can be covered for a guaranteed profit.
+Arb Scanner V2 is a live sports arbitrage scanner that monitors bookmaker odds, detects guaranteed-profit opportunities, scores them by confidence and persistence, and presents them in a clean public dashboard.
 
-### Key Features
-
-- Real-time detection across multiple sports
-- Confidence and persistence scoring
-- Tiered opportunity ranking (S/A/B/C)
-- Live dashboard with public access
-- SQLite history storage
-- REST API
-- AI analysis of alert quality and execution risk
+This project is built for **real-time discovery and decision support**:
+- live odds ingestion across multiple sports
+- arbitrage detection and tiering
+- public AI analysis for each alert
+- local P&L tracking
 - Telegram instant alerts
+
+It is not a prediction app. It is a **pricing-inefficiency scanner**.
+
+## Features
+
+- **Live arbitrage detection** across tennis, soccer, basketball, american football, and cricket
+- **S / A / B / C ranking** to surface the strongest opportunities faster
+- **Confidence + persistence scoring** to separate actionable edges from noisy ones
+- **Stake split guidance** showing how to allocate your bankroll per leg
+- **Public AI analysis** to explain risk, maths, and execution logic
+- **Local P&L tracker** stored in browser localStorage
+- **Telegram alerts** for high-quality opportunities
+- **SQLite-backed history** and REST API via FastAPI
 
 ## Demo
 
-![Demo GIF](docs/screenshots/screen-capture4-ezgif.com-gif-to-mp4-converter.gif)
-
+![Arb Scanner Demo](docs/screenshots/screen-capture4-ezgif.com-gif-to-mp4-converter.gif)
 
 ## Interface Preview
+
+### Dashboard
+
+![Dashboard Hero](docs/screenshots/ScreenShot%20Tool%20-20260412152027.png)
 
 ### History View
 
 ![History Screenshot](docs/screenshots/History.png)
-`r`n## Quick Start
+
+## Quick Start
 
 ### Prerequisites
 
 - Python 3.10+
-- API key from The Odds API
+- An API key from [The Odds API](https://the-odds-api.com)
 
 ### Install & Run
 
@@ -61,7 +74,11 @@ copy .env.example .env
 python run.py
 ```
 
-Open **http://localhost:8000**.
+Open:
+
+```text
+http://localhost:8000
+```
 
 ## How It Works
 
@@ -69,61 +86,89 @@ Open **http://localhost:8000**.
 Odds API -> Ingestion -> Detection -> Scoring -> SQLite/API -> React dashboard
 ```
 
-The engine:
-1. polls bookmaker odds
-2. finds best odds per outcome
-3. checks implied probability sum
-4. computes stake proportions
+For every market snapshot, the engine:
+1. finds the best odds per outcome
+2. checks implied probability sum
+3. computes the arbitrage edge
+4. derives stake proportions
 5. scores confidence and persistence
-6. ranks opportunities by quality
+6. ranks the alert by quality
 
 ## API
 
-### Endpoints
+### Public Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/alerts` | Recent alerts |
-| GET | `/api/alerts/all` | Filtered alert history |
-| GET | `/api/stats` | Summary statistics |
-| GET | `/api/health` | Health check |
-| POST | `/api/analyze` | Public AI analysis |
+| `GET` | `/api/alerts` | Recent alerts |
+| `GET` | `/api/alerts/all` | Filtered alert history |
+| `GET` | `/api/stats` | Summary statistics |
+| `GET` | `/api/health` | Health check |
+| `POST` | `/api/analyze` | Public AI analysis |
 
 ## Project Structure
 
 ```text
 arb-scanner/
-├── backend/
-├── frontend/
-├── tests/
-├── docs/
-├── .github/
+├── backend/              # FastAPI backend, ingestion, detection, scoring, Telegram
+├── frontend/             # Public single-file React dashboard
+├── tests/                # Pytest suite
+├── docs/                 # Launch docs and screenshots
+├── .github/              # Issue templates, CI workflow, PR template
 ├── requirements.txt
 └── run.py
 ```
 
+## Why This Project Is Interesting
+
+This repo combines:
+- real-time data ingestion
+- market inefficiency detection
+- scoring logic for signal quality
+- public AI-assisted analysis
+- a polished frontend with no build tooling required
+
+It is a good project for contributors interested in:
+- FastAPI
+- real-time analytics
+- sports data systems
+- frontend product polish
+- algorithmic decision tooling
+
 ## Roadmap
 
-- [x] Core arbitrage scanner
+- [x] Core scanner engine
 - [x] Public dashboard
 - [x] AI analysis
 - [x] Telegram alerts
-- [ ] More score providers
+- [ ] Better live score coverage
 - [ ] Low-bankroll mode
-- [ ] Better execution analytics
+- [ ] Execution quality analytics
 - [ ] Docker deployment
+- [ ] More contributor-facing docs and examples
 
 ## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+If you're looking for a place to start, check the open issues labeled:
+- `good first issue`
+- `enhancement`
+- `documentation`
+
 ## FAQ
 
-**Q: Does this place bets automatically?**
-A: No. It detects and explains opportunities; execution is manual.
+**Does this place bets automatically?**
 
-**Q: How much can I make?**
-A: Typical arb margins are small. The edge comes from execution discipline and bankroll efficiency.
+No. It detects and explains opportunities. Execution is manual.
+
+**Can this be used with small bankrolls?**
+
+Yes, especially with the stake sizing guidance and public AI analysis. The next planned improvement is a dedicated low-bankroll mode.
+
+**Why does the app use tiers?**
+
+The tier system helps you triage opportunities quickly. Higher-tier alerts tend to combine better edge, stronger confidence, and better persistence.
 
 ## License
 
@@ -131,13 +176,10 @@ MIT License — see [LICENSE](LICENSE).
 
 <div align="center">
 
-**Built with ⚡ by [Discovery099](https://github.com/Discovery099)**
+**Built by [Discovery099](https://github.com/Discovery099)**
 
-If this project helped you, consider giving it a ⭐
+If this project helped you, give it a ⭐ and consider contributing.
 
 [Report Bug](https://github.com/Discovery099/ArbScanner-V2/issues) · [Request Feature](https://github.com/Discovery099/ArbScanner-V2/issues) · [Contribute](CONTRIBUTING.md)
 
 </div>
-
-
-
