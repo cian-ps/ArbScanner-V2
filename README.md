@@ -76,6 +76,30 @@ Open:
 http://localhost:8000
 ```
 
+### Docker (One Command Deployment)
+
+Make sure a `.env` file exists in the root directory of the project, then run:
+
+```bash
+docker compose up --build -d
+```
+
+App URL:
+
+```text
+http://localhost:8000
+```
+
+Optional:
+
+```bash
+# Stream logs
+docker compose logs -f app
+
+# Stop
+docker compose down
+```
+
 ## How It Works
 
 ```text

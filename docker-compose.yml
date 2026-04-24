@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      network: host
+      context: .
+      dockerfile: Dockerfile
+    container_name: arbscanner-app
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8000}:8000"
+    command: >
+      sh -c "mkdir -p /data
+      && ln -sf /data/arb_scanner.db /app/arb_scanner.db
+      && python run.py"
+    volumes:
+      - arb_scanner_data:/data
+    restart: unless-stopped
+
+volumes:
+  arb_scanner_data:
